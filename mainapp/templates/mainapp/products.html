@@ -1,0 +1,34 @@
+{% extends 'mainapp/base.html' %}
+{% load static %}
+
+{% block title %}Our Products - Cherii Bakery{% endblock %}
+
+{% block content %}
+<link rel="stylesheet" href="{% static 'css/products.css' %}">
+
+<section class="products-wrap">
+  <h2 class="page-title">OUR PRODUCTS</h2>
+
+  <div class="products-grid">
+    {% for cat in categories %}
+      <a href="{% url 'category_detail' cat.slug %}" class="product-card" aria-label="{{ cat.name }}">
+        <img src="{{ cat.cover_image.url }}" alt="{{ cat.name }}">
+        <!-- translucent label sitting on the image -->
+        <div class="card-overlay">
+          <h3>{{ cat.name|upper }}</h3>
+          <p>{{ cat.products.count }} TYPES</p>
+        </div>
+      </a>
+    {% empty %}
+      <p class="empty-state">No categories yet. Add some in the admin.</p>
+    {% endfor %}
+  </div>
+</section>
+
+
+<!-- ==================== Decorative Flower Design ==================== -->
+<!-- <section class="decorative-divider" style="text-align: center;">
+    <img src="{% static 'images/flower.png' %}" alt="Divider">
+</section> -->
+
+{% endblock %}

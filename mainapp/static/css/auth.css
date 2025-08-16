@@ -1,0 +1,166 @@
+.auth-container {
+    max-width: 1000px;
+    margin: 50px auto;
+    margin-top: 150px;
+
+}
+
+/* ===== TABS ===== */
+.tabs {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-bottom: 30px;
+}
+
+.tab {
+    flex: 1;
+    text-align: center;
+    font-weight: bold;
+    font-size: 20px;
+    padding: 18px 0;
+    border: 2px solid #f07d24;
+    color: #f07d24;
+    background: #fff;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+#login-tab.active {
+    background: #f07d24;
+    color: #fff;
+    border: none;
+    clip-path: polygon(0 0, 90% 0, 100% 100%, 0% 100%);
+}
+
+#register-tab.active {
+    background: #f07d24;
+    color: #fff;
+    border: none;
+    clip-path: polygon(10% 0, 100% 0, 100% 100%, 0% 100%);
+}
+
+#login-tab:not(.active),
+#register-tab:not(.active) {
+    border: 2px solid #f07d24;
+}
+
+/* ===== FORM SECTIONS ===== */
+.form-section {
+    display: none;
+    align-items: center;
+    gap: 40px;
+}
+
+.form-section.active {
+    display: flex;
+}
+
+/* LEFT SIDE IMAGE */
+.form-left img {
+    width: 100%;
+    display: block;
+}
+
+.form-left {
+        margin-left: 50px;
+}
+
+/* RIGHT SIDE FORM */
+form {
+    width: 100%;
+    max-width: 350px;
+}
+
+label {
+    font-weight: 600;
+    font-size: 20px;
+    margin-bottom: 6px;
+    display: block;
+}
+
+input[type=email],
+input[type=password],
+input[type=text] {
+    width: 100%;
+    padding: 12px;
+    border: 2px solid #e3b8b8;
+    border-radius: 6px;
+    margin-bottom: 18px;
+    outline: none;
+    font-size: 14px;
+}
+
+input:focus {
+    border-color: #f07d24;
+}
+
+/* NAME FIELDS IN REGISTER */
+.name-fields {
+    display: flex;
+    gap: 10px;
+}
+
+.name-fields div {
+    flex: 1;
+}
+
+/* TERMS CHECKBOX */
+.terms {
+    display: flex;
+    align-items: flex-start;
+    font-size: 14px;
+    margin-bottom: 18px;
+    gap: 8px;
+}
+
+.terms span {
+    color: #f07d24;
+    font-weight: 500;
+    cursor: pointer;
+}
+
+/* YELLOW BUTTON */
+.yellow-btn {
+    width: 100%;
+    background: #fcd42a;
+    border: none;
+    padding: 12px;
+    font-size: 25px;
+    font-weight: bold;
+    border-radius: 25px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    color:white;
+}
+
+.yellow-btn:hover {
+    background: #f0c11a;
+}
+
+/* EXTRA LINKS */
+.forgot {
+    margin-top: 10px;
+    color: #f07d24;
+    font-size: 16px;
+    cursor: pointer;
+    margin: 20px auto;
+}
+
+.switch {
+    font-weight: 600;
+    margin-top: 8px;
+}
+
+.switch span {
+    color: #f07d24;
+    cursor: pointer;
+}
+
+.form-right img {
+    margin-left: 100px;
+}
+
+.agree {
+    font-size: 15px;
+}

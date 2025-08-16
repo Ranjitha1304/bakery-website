@@ -1,0 +1,110 @@
+{% extends 'mainapp/base.html' %}
+{% load static %}
+
+{% block content %}
+
+    <link href="https://fonts.googleapis.com/css2?family=League+Spartan&display=swap" rel="stylesheet" />
+
+
+<link rel="stylesheet" href="{% static 'css/about.css' %}">
+
+
+<section class="about-us-section">
+                <h2>ABOUT US</h2>
+
+    <div class="about-row">
+
+        <div class="about-text">
+            <p>Baking From the Heart Since 2012<br>
+                At Cherii Bakery, every loaf, pastry, and cake tells a story. 
+                What started as a small kitchen passion has blossomed into a community favorite. 
+                We believe in using time-honored recipes, fresh local ingredients, and a generous sprinkle of love in every bite.
+            </p>
+            <p>
+                Our mission is to bring joy through handcrafted baked goods made daily with care and dedication. 
+                Whether it's your morning bread or a special occasion cake, we treat each creation as if it’s for family.
+            </p>
+            <p>
+                We’re proud to serve our neighborhood, support local farmers, and bake a little happiness into every day.
+            </p>
+        </div>
+        <div class="about-image">
+            <img src="{% static 'images/about1.png' %}" alt="Bake it till you make it">
+        </div>
+    </div>
+
+    <div class="about-row reverse">
+        <div class="about-image">
+            <img src="{% static 'images/about2.png' %}" alt="The Secret Ingredient">
+        </div>
+        <div class="about-text">
+            <h2>OUR STORY</h2>
+            <p>
+                Cherii Bakery began as a home kitchen dream and quickly became a beloved neighborhood treasure. 
+                Founded on the values of quality, community, and homemade charm, we bake everything fresh each day using 
+                family recipes and locally sourced ingredients.
+            </p>
+        </div>
+    </div>
+</section>
+
+<section class="why-choose-us">
+  <h2>WHAT WE BELIEVE IN</h2>
+  <div class="cards">
+    <div class="card">
+      <img src="{% static 'images/choose.png' %}" alt="Fresh Handcrafted Daily">
+      <h3>Fresh, Handcrafted Daily</h3>
+      <p>Every morning, our bakers start early to bring you the freshest breads, pastries, and cakes — made from scratch using pure, wholesome ingredients.</p>
+    </div>
+    <div class="card">
+      <img src="{% static 'images/choose2.png' %}" alt="Locally Sourced Ingredients">
+      <h3>Locally <br>Sourced Ingredients</h3>
+      <p>We partner with local farms and suppliers to ensure the highest quality and support our community.</p>
+    </div>
+    <div class="card">
+      <img src="{% static 'images/choose3.png' %}" alt="Unique & Custom Creations">
+      <h3>Unique & Custom Creations</h3>
+      <p>From classic croissants to custom birthday cakes, we bake treats tailor-made for your tastes and special occasions.</p>
+    </div>
+    <div class="card">
+      <img src="{% static 'images/choose4.png' %}" alt="Warm, Welcoming Atmosphere">
+      <h3>Warm, Welcoming Atmosphere</h3>
+      <p>We’re more than just a bakery — we’re your neighborhood spot for sweet treats, good coffee, and friendly smiles.</p>
+    </div>
+    <div class="card">
+      <img src="{% static 'images/choose5.png' %}" alt="Passion for Excellence">
+      <h3>Passion for Excellence</h3>
+      <p>Baking is our passion, and it shows in every detail — from the golden crust to the last crumb.</p>
+    </div>
+  </div>
+</section>
+
+
+<section class="meet-bakery">
+    <h2>MEET THE BAKERY</h2>
+    <p>
+        Our team is made up of passionate bakers who bring skill, creativity, and care to every product. 
+        From our Head Baker to our pastry chefs, everyone shares a commitment to quality and customer happiness.
+    </p>
+</section>
+
+<section class="visit-us">
+    <h2>COME VISIT US</h2>
+    <div class="visit-row">
+        <div class="visit-text">
+            <p>We’re serving smiles across Tamil Nadu with many franchise locations!</p>
+            <p style="margin-top: 30px;">Drop by your nearest branch and enjoy our fresh, handcrafted treats.</p>
+            <h3>Head office:</h3>
+            <address>
+                Cherii Bakery,<br>
+                No.45, Anna Salai, T.Nagar,<br>
+                Chennai - 600 017,<br>
+                Tamil Nadu, India
+            </address>
+        </div>
+        <div class="visit-image">
+            <img src="{% static 'images/about3.png' %}" alt="Bakery ingredients">
+        </div>
+    </div>
+</section>
+{% endblock %}

@@ -1,0 +1,66 @@
+{% extends 'mainapp/base.html' %}
+{% load static %}
+
+{% block content %}
+<link rel="stylesheet" href="{% static 'css/auth.css' %}">
+
+<div class="auth-container">
+    <!-- Tabs -->
+    <div class="tabs">
+        <div id="login-tab" class="tab active"> <i class="fas fa-sign-in-alt"></i> Login </div>
+        <div id="register-tab" class="tab"> <i class="fas fa-user"></i> Register </div>
+    </div>
+
+    <!-- LOGIN -->
+    <div id="login-form" class="form-section active">
+        <div class="form-left">
+            <form method="POST" action="{% url 'login_user' %}">
+                {% csrf_token %}
+                <label>E-Mail</label>
+                <input type="email" name="email" placeholder="Enter Your E-Mail" required>
+                <label>Password</label>
+                <input type="password" name="password" placeholder="Enter Your Password" required>
+                <button type="submit" class="yellow-btn">Login</button>
+                <p class="forgot">Last Your Password</p>
+                <p class="switch">Don’t Have An Account? <span id="switch-to-register">Register</span></p>
+            </form>
+        </div>
+        <div class="form-right">
+            <img src="{% static 'images/loginimg.png' %}" alt="Login Image">
+        </div>
+    </div>
+
+    <!-- REGISTER -->
+    <div id="register-form" class="form-section">
+        <div class="form-left">
+            <img src="{% static 'images/regimg.png' %}" alt="Register Image">
+        </div>
+        <div class="form-right">
+            <form method="POST" action="{% url 'register_user' %}">
+                {% csrf_token %}
+                <label>E-Mail</label>
+                <input type="email" name="email" placeholder="Enter Your E-Mail" required>
+                <label>Password</label>
+                <input type="password" name="password" placeholder="Enter Your Password" required>
+                <div class="name-fields">
+                    <div>
+                        <label>First Name</label>
+                        <input type="text" name="first_name" placeholder="First Name" required>
+                    </div>
+                    <div>
+                        <label>Last Name</label>
+                        <input type="text" name="last_name" placeholder="Last Name" required>
+                    </div>
+                </div>
+                <div class="terms">
+                    <input type="checkbox" name="terms" required>
+                    <label class="agree">I Have Read And Agree To The <span>Terms</span> And <span>Privacy Policy</span></label>
+                </div>
+                <button type="submit" class="yellow-btn">Register</button>
+            </form>
+        </div>
+    </div>
+</div>
+
+<script src="{% static 'js/auth.js' %}"></script>
+{% endblock %}

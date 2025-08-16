@@ -1,0 +1,138 @@
+/* ===== Wishlist Container ===== */
+.wishlist-container {
+    max-width: 1200px;
+    margin: 40px auto;
+    padding: 0 20px;
+    margin-top: 150px;
+
+}
+
+.wishlist-title {
+    text-align: center;
+    margin: 20px 0;
+    color: #d2691e;
+    font-weight: bold;
+    font-size: 1.4rem;
+    letter-spacing: 1px;
+}
+
+/* ===== Top Buttons ===== */
+.wishlist-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    margin-bottom: 20px;
+}
+
+.btn-remove-all {
+    background-color: #f3d463;
+    color: #000;
+    border: 1px solid #e0b000;
+    padding: 8px 18px;
+    border-radius: 20px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+.btn-next {
+    background-color: #fff;
+    color: #000;
+    border: 1px solid #e0b000;
+    padding: 8px 18px;
+    border-radius: 20px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+.btn-remove-all:hover {
+    background-color: #e6c653;
+}
+.btn-next:hover {
+    background-color: #fef9e7;
+}
+
+/* ===== Product Grid (same as category detail) ===== */
+.product-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 20px;
+}
+
+.product-card {
+    position: relative;
+    overflow: hidden;
+    border-radius: 8px;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    background: #fff;
+    transition: transform 0.3s;
+}
+
+.product-card:hover {
+    transform: scale(1.02);
+}
+
+.product-card img {
+    width: 100%;
+    height: 250px;
+    object-fit: cover;
+    display: block;
+}
+
+/* Heart Icon */
+.wishlist-icon {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    background: #fff;
+    border-radius: 50%;
+    width: 32px;
+    height: 32px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    z-index: 2;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.15);
+}
+
+.wishlist-icon i {
+    font-size: 1.2rem;
+    color: red;
+}
+
+.red-heart {
+    color: red !important;
+}
+
+/* Product Info (Yellow panel) */
+.product-info {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    background: #e6d58b;
+    padding: 10px;
+    text-align: center;
+}
+
+.product-info h3 {
+    font-size: 1rem;
+    font-weight: bold;
+    margin: 0;
+}
+
+.product-info p {
+    margin: 3px 0 0;
+    font-size: 0.85rem;
+}
+.product-info small {
+    font-size: 0.75rem;
+}
+
+/* Empty text */
+.empty-text {
+    text-align: center;
+    font-size: 1.2rem;
+    color: #555;
+    margin-top: 40px;
+}

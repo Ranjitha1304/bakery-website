@@ -1,0 +1,10 @@
+{% extends 'mainapp/base.html' %}
+{% load static %}
+
+{% block content %}
+<div style="text-align: center; margin:50px auto;">
+    <h1 style="margin-top: 150px;">Order Confirmed 🎉</h1>
+    <h3 style="margin: 20px;">Thank you for shopping with us! Your order has been placed successfully.</h3>
+    <a href="{% url 'products' %}" class="shop-now-btn" style="color: goldenrod;">Continue Shopping</a>
+</div>
+{% endblock %}

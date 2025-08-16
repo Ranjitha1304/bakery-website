@@ -1,0 +1,268 @@
+{% extends 'mainapp/base.html' %}
+{% load static %}
+
+{% block content %}
+<link rel="stylesheet" href="{% static 'css/product_detail.css' %}">
+<link rel="stylesheet" href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css">
+
+<div class="pd-wrap">
+  <div class="pd-grid">
+    <!-- LEFT -->
+    <div class="pd-left">
+      <div class="pd-image-card">
+        <img src="{{ product.image.url }}" alt="{{ product.name }}">
+      </div>
+
+      <label class="pd-pin-label" for="pincode">ENTER YOUR PINCODE*</label>
+      <input id="pincode" class="pd-pin-input" type="text" placeholder="">
+
+      <ul class="pd-left-features">
+        <li>
+          <img src="{% static 'images/paument.png' %}" alt="" />
+          <span>100% secure payment</span>
+        </li>
+        <li>
+          <img src="{% static 'images/preperation.png' %}" alt="" />
+          <span>24 hour preparation time</span>
+        </li>
+        <li>
+          <img src="{% static 'images/veg.png' %}" alt="" />
+          <span>100% vegetarian</span>
+        </li>
+      </ul>
+
+      <p class="pd-dispatch">** Note that all orders will be dispatched after 24 hours **</p>
+    </div>
+
+    <!-- RIGHT -->
+    <div class="pd-right">
+      <p class="pd-brand">Cheri bakery</p>
+      <h1 class="pd-title">{{ product.name|upper }}</h1>
+
+      <p class="pd-desc">
+        {{ product.description|default:fallback_desc }}
+      </p>
+
+      <div class="pd-price-row">
+        <span class="pd-currency">₹</span>
+        <span id="pd-price" class="pd-price">0</span>
+      </div>
+      <p class="pd-tax">INCL. OF ALL TAXES</p>
+
+      <div class="pd-weight">
+        <div class="pd-h">WEIGHT:</div>
+        <div class="pd-weight-chips" id="weightChips"
+             data-base="{{ base_price }}">
+          {% for w in weights %}
+            <button
+              class="pd-chip {% if w.key == default_weight_key %}active{% endif %}"
+              data-key="{{ w.key }}"
+              data-label="{{ w.label }}"
+              data-mult="{{ w.multiplier }}"
+            >{{ w.label }}</button>
+          {% endfor %}
+        </div>
+      </div>
+
+      <div class="pd-qty">
+        <div class="pd-h">QUANTITY:</div>
+        <div class="pd-qty-ctrl">
+          <button id="qtyMinus" class="pd-qty-btn">-</button>
+          <span id="qtyValue" class="pd-qty-value">01</span>
+          <button id="qtyPlus" class="pd-qty-btn">+</button>
+        </div>
+        <span id="qtyMsg" class="pd-qty-msg"></span>
+      </div>
+
+      <div class="pd-actions">
+        <button id="addToCart" class="btn-primary">ADD TO CART</button>
+        <button id="buyNow" class="btn-secondary">BUY NOW</button>
+      </div>
+
+      <!-- Right column small cards -->
+      <div class="pd-cards">
+        <div class="pd-card">
+          <div class="pd-card-h">Nutrition:</div>
+          <p>{{ product.nutrition|default:fallback_nutrition }}</p>
+        </div>
+        <div class="pd-card">
+          <div class="pd-card-h">Ingredients:</div>
+          <p>{{ product.ingredients|default:fallback_ingredients }}</p>
+        </div>
+        <div class="pd-card">
+          <div class="pd-card-h">Allergies</div>
+          <p>{{ product.allergies|default:fallback_allergies }}</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<div class="you-may-also-like">
+    <h2 class="section-title">YOU MAY ALSO LIKE</h2>
+    <div class="product-grid">
+        {% for item in related_products %}
+        <div class="product-card">
+            <div class="wishlist-container">
+                <button class="wishlist-btn" data-product-id="{{ item.id }}">
+                    {% if item.id in wishlist_ids %}
+                        <i class="fa-solid fa-heart"></i>
+                    {% else %}
+                        <i class="fa-regular fa-heart"></i>
+                    {% endif %}
+                </button>
+            </div>
+            <a href="{% url 'product_detail' item.slug %}">
+                <img src="{{ item.image.url }}" alt="{{ item.name }}" class="product-image">
+            </a>
+            <div class="product-info">
+                <h3 class="product-name">{{ item.name }}</h3>
+                <div class="product-price">From: ₹{{ item.price }} per kg</div>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+</div>
+
+
+
+
+<script>
+(function(){
+  const formatINR = (num) => {
+    return new Intl.NumberFormat('en-IN', { maximumFractionDigits: 0 }).format(num);
+  };
+
+  const basePrice = parseFloat(document.getElementById('weightChips').dataset.base || '0');
+  const priceEl = document.getElementById('pd-price');
+  const chips = Array.from(document.querySelectorAll('.pd-chip'));
+  const qtyMinus = document.getElementById('qtyMinus');
+  const qtyPlus = document.getElementById('qtyPlus');
+  const qtyValue = document.getElementById('qtyValue');
+  const qtyMsg = document.getElementById('qtyMsg');
+  const addBtn = document.getElementById('addToCart');
+  const buyBtn = document.getElementById('buyNow');
+
+  let selected = chips.find(c => c.classList.contains('active')) || chips[0];
+  let qty = 1;
+
+  function unitPrice(){
+    const mult = parseFloat(selected.dataset.mult || '1');
+    return Math.round(basePrice * mult);
+  }
+  function updatePrice(){
+    priceEl.textContent = formatINR(unitPrice() * qty);
+  }
+  function setQty(newQty){
+    if(newQty < 1){
+      qtyMsg.textContent = "Cannot select below 1";
+      return;
+    }
+    if(newQty > 4){
+      qtyMsg.textContent = "Cannot select above 4";
+      return;
+    }
+    qtyMsg.textContent = "";
+    qty = newQty;
+    qtyValue.textContent = String(qty).padStart(2,'0');
+    updatePrice();
+  }
+
+  chips.forEach(chip=>{
+    chip.addEventListener('click', ()=>{
+      chips.forEach(c=>c.classList.remove('active'));
+      chip.classList.add('active');
+      selected = chip;
+      updatePrice();
+    });
+  });
+
+  qtyMinus.addEventListener('click', ()=> setQty(qty-1));
+  qtyPlus.addEventListener('click', ()=> setQty(qty+1));
+
+  // Init
+  setQty(1);
+
+  // Get CSRF token from cookies
+  function getCookie(name) {
+    let cookieValue = null;
+    if (document.cookie && document.cookie !== '') {
+      const cookies = document.cookie.split(';');
+      for (let i = 0; i < cookies.length; i++) {
+        const cookie = cookies[i].trim();
+        if (cookie.substring(0, name.length + 1) === (name + '=')) {
+          cookieValue = decodeURIComponent(cookie.substring(name.length + 1));
+          break;
+        }
+      }
+    }
+    return cookieValue;
+  }
+  const csrftoken = getCookie('csrftoken');
+
+  function postForm(url, data){
+    const formData = new FormData();
+    Object.entries(data).forEach(([k,v])=> formData.append(k,v));
+    return fetch(url, {
+      method: 'POST',
+      body: formData,
+      headers: {
+        'X-Requested-With': 'XMLHttpRequest',
+        'X-CSRFToken': csrftoken
+      }
+    }).then(r=>r.ok ? r.json() : Promise.reject(r));
+  }
+
+  function addCurrentSelectionToCart(thenRedirect=false){
+    const payload = {
+      product_id: "{{ product.id }}",
+      weight_key: selected.dataset.key,
+      weight_label: selected.dataset.label,
+      unit_price: unitPrice(),
+      qty: qty
+    };
+    postForm("{% url 'cart_add' %}", payload)
+      .then(_ => {
+        if(thenRedirect){
+          window.location.href = "/cart/";
+        } else {
+          addBtn.textContent = "ADDED ✓";
+          setTimeout(()=> addBtn.textContent = "ADD TO CART", 1200);
+        }
+      })
+      .catch(_ => alert("Could not add to cart"));
+  }
+
+  addBtn.addEventListener('click', ()=> addCurrentSelectionToCart(false));
+  buyBtn.addEventListener('click', ()=> addCurrentSelectionToCart(true));
+})();
+
+
+document.addEventListener('click', function(e) {
+    if (e.target.closest('.wishlist-btn')) {
+        let btn = e.target.closest('.wishlist-btn');
+        let productId = btn.getAttribute('data-product-id');
+
+        fetch(`/wishlist/toggle/${productId}/`, {
+            method: 'POST',
+            headers: {
+                'X-CSRFToken': getCookie('csrftoken'),
+            },
+        })
+        .then(res => res.json())
+        .then(data => {
+            if (data.added) {
+                btn.innerHTML = '<i class="fa-solid fa-heart"></i>';
+            } else {
+                btn.innerHTML = '<i class="fa-regular fa-heart"></i>';
+            }
+        });
+    }
+});
+
+
+
+</script>
+{% endblock %}
+

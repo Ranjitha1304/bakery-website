@@ -1,0 +1,141 @@
+.blog-page {
+    padding: 40px 20px;
+    width: 90%;
+    margin: auto;
+    margin-top: 100px;
+    font-family: 'League Spartan', sans-serif;
+}
+
+.blog-page h2 {
+    text-align: center;
+    color: #e8792a;
+    font-size: 28px;
+    margin: 30px auto;
+}
+
+/* SECTION LAYOUT */
+.blog-section {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 70px;
+    width: 90%;
+    margin: auto;
+}
+
+/* IMAGE */
+.blog-image img {
+    width: 80%;
+    height: auto;
+    border-radius: 10px;
+}
+
+/* TEXT */
+.blog-text {
+    flex: 1;
+}
+
+.blog-text h2 {
+    font-size: 1.8rem;
+    font-weight: bold;
+    margin: 35px auto;
+    text-align: center;
+    color: black;
+}
+
+.blog-text p {
+    font-size: 1.5rem;
+    line-height: 1;
+    color: #333;
+    text-align: center;
+}
+
+/* Highlight heading */
+.highlight {
+    color: #e76f00;
+    font-size: 1.8rem;
+    margin-bottom: 20px;
+}
+
+.blog-text h4 {
+    color: #D99A6C;
+    margin-top: 30px;
+    margin-bottom: 30px;
+    font-size: 1.6rem;
+}
+
+.reverse p {
+    text-align: left;
+    font-size: 1.4rem;
+}
+
+.reverse {
+    width: 100%;
+    margin: auto;
+    margin-top: 40px;
+    margin-left: 40px;
+}
+
+.reverseimg img {
+    width: 75%;
+    height: auto;
+    border-radius: 10px;
+    margin-left: 30px;
+}
+
+.rev {
+    margin-right: 30px;
+}
+
+/* =========================
+   RESPONSIVE BREAKPOINTS
+   ========================= */
+
+/* Small screens - Mobile */
+@media (min-width: 320px) and (max-width: 767px) {
+    .blog-section {
+        flex-direction: column;
+    }
+    .blog-section.reverse {
+        flex-direction: column;
+    }
+    .blog-image, .blog-text {
+        width: 100%;
+        text-align: center;
+    }
+    .blog-image img,
+    .reverseimg img {
+        width: 100%;
+        margin-left: 0;
+    }
+    .reverse {
+        margin-left: 0;
+    }
+}
+
+/* Medium screens - Tablets */
+@media (min-width: 768px) and (max-width: 1023px) {
+    .blog-section {
+        flex-direction: column;
+    }
+    .blog-section.reverse {
+        flex-direction: column-reverse;
+    }
+    .blog-image img,
+    .reverseimg img {
+        width: 90%;
+        margin: auto;
+    }
+}
+
+/* Larger tablets / small desktops */
+@media (min-width: 1024px) and (max-width: 1300px) {
+    .blog-section {
+        gap: 20px;
+    }
+    .blog-image img {
+        width: 85%;
+    }
+    .reverseimg img {
+        width: 80%;
+    }
+}

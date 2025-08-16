@@ -1,0 +1,148 @@
+/* Page shell */
+.products-wrap,
+.category-wrap {
+  background: #fdf3e9; /* warm cream like your mock */
+  padding: 40px 20px 60px;
+  margin-top: 120px;
+}
+
+.page-title {
+  text-align: center;
+  color: #e07c22; /* orange heading */
+  font-weight: 800;
+  letter-spacing: .02em;
+  margin-bottom: 26px;
+}
+
+/* ===== Category grid (Products page) ===== */
+.products-grid {
+  max-width: 1000px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr); /* 3 per row like screenshot */
+  gap: 50px;
+}
+
+.product-card {
+  position: relative;
+  display: block;
+  overflow: hidden;
+  border-radius: 12px;
+  isolation: isolate; /* keeps overlay clipping inside radius */
+  transition: transform .25s ease;
+}
+
+.product-card img {
+  width: 100%;
+  aspect-ratio: 1 / 1;         /* square cards */
+  object-fit: cover;
+  display: block;
+  border-radius: 12px;
+  transform: scale(1.001);
+}
+
+.product-card:hover { transform: translateY(-3px); }
+
+/* Subtle dark gradient so label pops a little on hover */
+.product-card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(0,0,0,.06), rgba(0,0,0,0) 55%);
+  opacity: 0;
+  transition: opacity .25s ease;
+  pointer-events: none;
+}
+.product-card:hover::after { opacity: 1; }
+
+/* The yellow translucent label that sits ON the image */
+.card-overlay {
+  position: absolute;
+  left: 0px;
+  right: 0px;
+  bottom: 0px;
+  padding: 10px 8px 8px;
+  text-align: center;
+  background: rgba(243, 229, 171, 0.92); /* F3E5AB @ ~92% -> you can still see the photo */
+  border-radius: 0 0 10px;
+  box-shadow: 0 6px 18px rgba(0,0,0,.08);
+  backdrop-filter: saturate(120%); /* tiny pop (safe fall-back if unsupported) */
+}
+
+.card-overlay h3 {
+  margin: 5px 0 5px;
+  font-size: 1.8rem;
+  font-weight: 900;
+  color: #111;
+  letter-spacing: .02em;
+}
+
+.card-overlay p {
+  margin: 0;
+  font-size: 1rem;
+  font-weight: 800;
+}
+
+/* ===== Category detail (items inside a category) ===== */
+.category-head {
+  max-width: 1100px;
+  margin: 0 auto 12px;
+  text-align: center;
+}
+.category-head .cat-count { color: #8b7a66; margin-top: -14px; }
+
+.items-grid {
+  max-width: 1100px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 18px;
+}
+
+.item-card {
+  background: #fff;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 2px 8px rgba(0,0,0,.08);
+}
+
+.item-card img {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+  display: block;
+}
+
+.item-info {
+  padding: 10px 12px 14px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.item-info h4 {
+  font-size: 0.95rem;
+  font-weight: 700;
+}
+
+.price { color: #e07c22; font-weight: 800; }
+
+.empty-state { text-align: center; padding: 20px; color: #6b6b6b; }
+
+/* ===== Responsive breakpoints ===== */
+@media (min-width: 320px) and (max-width: 767px) {
+  .products-grid { grid-template-columns: 1fr; gap: 16px; }
+  .items-grid    { grid-template-columns: 1fr; }
+  .card-overlay h3 { font-size: 1rem; }
+  
+}
+
+@media (min-width: 768px) and (max-width: 1023px) {
+  .products-grid { grid-template-columns: repeat(2, 1fr); }
+  .items-grid    { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media (min-width: 1024px) and (max-width: 1300px) {
+  .products-grid { grid-template-columns: repeat(3, 1fr); }
+  .items-grid    { grid-template-columns: repeat(3, 1fr); }
+}

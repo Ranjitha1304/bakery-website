@@ -1,0 +1,195 @@
+.about-us-section {
+      font-family: 'League Spartan', sans-serif;
+
+    padding: 50px 10%;
+    margin-top: 120px;
+}
+.about-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 50px;
+    gap: 30px;
+}
+/* .about-row.reverse {
+    flex-direction: row-reverse;
+} */
+.about-text {
+    flex: 1;
+}
+
+.reverse {
+    width:87%;
+    margin: auto;
+}
+
+h2 {
+    color: #e67300;
+    margin-bottom: 20px;
+    text-align: center;
+}
+
+.reverse h2 {
+    text-align: left;
+    margin-bottom: 60px;
+}
+
+.about-text p {
+    margin-bottom: 15px;
+    /* line-height: 1.6; */
+    text-align: center;
+    font-size: 22px;
+    font-weight: 500;
+}
+
+/* .about-image {
+    flex: 1;
+} */
+
+.about-image img {
+   width: 80%; 
+}
+
+
+/* ===== WHAT WE BELIEVE IN ===== */
+.why-choose-us {
+  padding: 50px 20px;
+  background: #fff8f0;
+  text-align: center;
+}
+.why-choose-us h2 {
+  font-size: 2.03rem;
+  font-weight: 700;
+  margin-bottom: 30px;
+  color:#cd5d0d;
+}
+.why-choose-us .cards {
+  display: flex;
+  gap: 20px;
+  justify-content: center;
+}
+.why-choose-us .card {
+  background: #fff;
+  border-radius: 10px;
+  padding: 20px;
+  max-width: 220px;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.08);
+  text-align: center;
+  border:2px solid grey;
+}
+.why-choose-us .card img {
+  height: 60px;
+  margin-bottom: 15px;
+}
+.why-choose-us .card h3 {
+  color: #d99a6c;
+  margin-bottom: 10px;
+  font-size: 1.5rem;
+
+}
+.why-choose-us .card p {
+  font-size: 1.3rem;
+}
+
+/* ===== OFFERS & DEALS ===== */
+.offers-deals img {
+  width: 100%;
+  display: block;
+  height: auto;
+}
+
+
+.meet-bakery {
+    background-color:  #F3E5AB;
+    text-align: center;
+    padding: 30px 10%;
+    width:90%;
+    margin: auto;
+    border-radius: 20px;
+}
+.meet-bakery h2 {
+    color: #e67300;
+    margin-bottom: 15px;
+    font-size: 30px;
+}
+.meet-bakery p {
+    font-size: 20px;
+    font-weight: 500;
+}
+
+.visit-us {
+    padding: 50px 10%;
+}
+.visit-us h2 {
+    color: #e67300;
+    text-align: center;
+    margin-bottom: 30px;
+    font-size: 30px;
+
+}
+.visit-row {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 30px;
+}
+.visit-text {
+    flex: 1;
+}
+
+.visit-text p {
+    font-size: 25px;
+    text-align: center;
+}
+
+
+.visit-text h3 {
+    color: #e67300;
+    margin-top: 70px;
+    margin-left: 50px;
+    font-size: 28px;
+}
+.visit-text address {
+    font-style: normal;
+    font-size: 22px;
+    line-height: 1.1;
+    margin-top: 30px;
+    text-align: center;
+}
+
+/* .visit-image {
+    flex: 1;
+} */
+.visit-image img {
+    width: 80%;
+}
+
+/* Responsive */
+@media (min-width: 320px) and (max-width: 767px) {
+    .about-row,
+    .about-row.reverse,
+    .visit-row {
+        flex-direction: column;
+    }
+
+
+    .why-choose-us .cards {
+        flex-direction: column;
+    }
+}
+
+@media (min-width: 768px) and (max-width: 1023px) {
+    .about-row,
+    .about-row.reverse,
+    .visit-row {
+        flex-direction: column;
+    }
+}
+
+@media (min-width: 1024px) and (max-width: 1300px) {
+    .about-row,
+    .about-row.reverse,
+    .visit-row {
+        flex-direction: row;
+    }
+}

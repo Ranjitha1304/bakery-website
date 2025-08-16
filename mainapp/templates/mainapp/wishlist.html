@@ -1,0 +1,70 @@
+{% extends 'mainapp/base.html' %}
+{% load static %}
+
+{% block content %}
+<link rel="stylesheet" href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css">
+<link rel="stylesheet" href="{% static 'css/wishlist.css' %}">
+
+<div class="wishlist-container">
+    <h2 class="wishlist-title">YOUR WISHLIST</h2>
+
+    {% if wishlist_items %}
+        <!-- Top right buttons -->
+        <div class="wishlist-actions">
+            <button id="remove-all" class="btn-remove-all">REMOVE ALL</button>
+            <button class="btn-next">NEXT</button>
+        </div>
+
+        <!-- Product Grid -->
+        <div class="product-grid">
+            {% for product in wishlist_items %}
+            <div class="product-card" data-id="{{ product.id }}">
+                <!-- Wishlist Heart (always red in wishlist) -->
+                <div class="wishlist-icon remove-item" title="Remove from Wishlist">
+                    <i class='bx bxs-heart red-heart'></i>
+                </div>
+
+                <!-- Product Image -->
+                <a href="{% url 'product_detail' product.slug %}">
+                    <img src="{{ product.image.url }}" alt="{{ product.name }}">
+                    <div class="product-info">
+                        <h3>{{ product.name|upper }}</h3>
+                        <p>FROM: ₹{{ product.price }} <small>PER KG</small></p>
+                    </div>
+                </a>
+            </div>
+            {% endfor %}
+        </div>
+    {% else %}
+        <p class="empty-text">Your wishlist is empty.</p>
+    {% endif %}
+</div>
+
+<script>
+// Remove individual product from wishlist
+document.querySelectorAll('.remove-item').forEach(icon => {
+    icon.addEventListener('click', function(e) {
+        e.preventDefault();
+        const productCard = this.closest('.product-card');
+        const productId = productCard.getAttribute('data-id');
+
+        fetch(`/wishlist/remove/${productId}/`)
+            .then(response => response.json())
+            .then(() => {
+                productCard.remove();
+                if (document.querySelectorAll('.product-card').length === 0) {
+                    location.reload(); // reload if empty
+                }
+            });
+    });
+});
+
+// Remove all products
+document.getElementById('remove-all')?.addEventListener('click', function() {
+    fetch(`/wishlist/remove_all/`)
+        .then(response => response.json())
+        .then(() => location.reload());
+});
+</script>
+
+{% endblock %}
